@@ -1,0 +1,17 @@
+[Unit]
+Description=MinIO object storage (vprofile uploads)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=minio
+Group=minio
+EnvironmentFile=/etc/default/minio
+ExecStart=/usr/local/bin/minio server $MINIO_OPTS $MINIO_VOLUMES
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

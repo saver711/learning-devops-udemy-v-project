@@ -1,0 +1,73 @@
+---
+- name: Install the Node.js runtime on the application servers (replaces Tomcat)
+  hosts: appsrvgrp
+  become: true
+  vars:
+    app_user: vprofile
+    app_home: /opt/vprofile
+  tasks:
+    - name: Install the Node.js module stream
+      command: "dnf -y module install nodejs:{{ node_major | default(20) }}/common"
+      args:
+        creates: /usr/bin/node
+
+    - name: Create the service account
+      user:
+        name: "{{ app_user }}"
+        system: true
+        home: "{{ app_home }}"
+        shell: /sbin/nologin
+        create_home: true
+
+    - name: Create release and configuration directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+      loop:
+        - "{{ app_home }}"
+        - "{{ app_home }}/releases"
+        - "{{ app_home }}/shared"
+        - /etc/vprofile
+
+    - name: Render the environment file
+      template:
+        src: templates/vprofile.env.j2
+        dest: /etc/vprofile/vprofile.env
+        owner: root
+        group: "{{ app_user }}"
+        mode: "0640"
+      notify: Restart vprofile
+
+    - name: Install the systemd unit
+      template:
+        src: templates/vprofile.service.j2
+        dest: /etc/systemd/system/vprofile.service
+        mode: "0644"
+      notify:
+        - Reload systemd
+        - Restart vprofile
+
+    - name: Enable the service
+      systemd:
+        name: vprofile
+        enabled: true
+        daemon_reload: true
+
+    - name: Open the application port
+      firewalld:
+        port: "{{ app_port | default(8080) }}/tcp"
+        permanent: true
+        state: enabled
+        immediate: true
+      ignore_errors: true
+
+  handlers:
+    - name: Reload systemd
+      systemd:
+        daemon_reload: true
+    - name: Restart vprofile
+      systemd:
+        name: vprofile
+        state: restarted

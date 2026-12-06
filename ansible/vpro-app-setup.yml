@@ -1,0 +1,39 @@
+---
+- name: Deploy the VProfile Node.js application
+  hosts: appsrvgrp
+  become: true
+  vars:
+    app_user: vprofile
+    app_home: /opt/vprofile
+    release: "{{ ansible_date_time.iso8601_basic_short }}"
+  tasks:
+    - name: Create the release directory
+      file: {path: "{{ app_home }}/releases/{{ release }}", state: directory, owner: "{{ app_user }}", group: "{{ app_user }}"}
+      tags: [deploy]
+    - name: Sync the app code (no node_modules, no tests)
+      synchronize:
+        src: ../app/
+        dest: "{{ app_home }}/releases/{{ release }}/"
+        rsync_opts: ["--exclude=node_modules", "--exclude=test"]
+      tags: [deploy]
+    - name: Install production dependencies
+      command: npm ci --omit=dev
+      args: {chdir: "{{ app_home }}/releases/{{ release }}"}
+      tags: [deploy]
+    - name: Fix ownership
+      file: {path: "{{ app_home }}/releases/{{ release }}", owner: "{{ app_user }}", group: "{{ app_user }}", recurse: true}
+      tags: [deploy]
+    - name: Point current at the new release
+      file: {src: "{{ app_home }}/releases/{{ release }}", dest: "{{ app_home }}/current", state: link, force: true}
+      notify: Restart vprofile
+      tags: [deploy]
+    - name: Wait for the health endpoint
+      uri: {url: "http://127.0.0.1:{{ app_port | default(8080) }}/healthz", status_code: 200}
+      register: health
+      retries: 12
+      delay: 5
+      until: health.status == 200
+      tags: [deploy]
+  handlers:
+    - name: Restart vprofile
+      systemd: {name: vprofile, state: restarted}

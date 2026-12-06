@@ -1,0 +1,19 @@
+[Unit]
+Description=VProfile Node.js application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vprofile
+Group=vprofile
+WorkingDirectory=/opt/vprofile/current
+EnvironmentFile=/etc/vprofile/vprofile.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+SyslogIdentifier=vprofile
+
+[Install]
+WantedBy=multi-user.target

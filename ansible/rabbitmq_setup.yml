@@ -1,0 +1,23 @@
+---
+- name: Install RabbitMQ (broker unchanged)
+  hosts: rmqsrvgrp
+  become: true
+  tasks:
+    - name: Install the RabbitMQ repo and server
+      shell: |
+        dnf -y install epel-release centos-release-rabbitmq-38
+        dnf --enablerepo=centos-rabbitmq-38 -y install rabbitmq-server
+      args: {creates: /usr/sbin/rabbitmq-server}
+    - name: Start and enable rabbitmq-server
+      systemd: {name: rabbitmq-server, state: started, enabled: true}
+    - name: Enable the management plugin
+      command: rabbitmq-plugins enable rabbitmq_management
+    - name: Create the application user
+      shell: |
+        rabbitmqctl add_user {{ rabbitmq_user | default('test') }} {{ rabbitmq_password | default('test') }} || true
+        rabbitmqctl set_user_tags {{ rabbitmq_user | default('test') }} administrator
+        rabbitmqctl set_permissions -p / {{ rabbitmq_user | default('test') }} ".*" ".*" ".*"
+    - name: Open the AMQP and management ports
+      firewalld: {port: "{{ item }}/tcp", permanent: true, state: enabled, immediate: true}
+      loop: [5672, 15672]
+      ignore_errors: true

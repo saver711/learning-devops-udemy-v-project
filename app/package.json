@@ -1,0 +1,32 @@
+{
+  "name": "vprofile",
+  "version": "3.0.0",
+  "private": true,
+  "description": "VProfile accounts webapp on Node.js (Express): MySQL for data, Redis for cache/session, MinIO for object storage, RabbitMQ for messaging, Nginx for load balancing.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server.js",
+    "lint": "node scripts/check-syntax.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "bcryptjs": "^2.4.3",
+    "connect-redis": "^7.1.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "minio": "^8.0.2",
+    "multer": "^1.4.5-lts.2",
+    "mysql2": "^3.11.5",
+    "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

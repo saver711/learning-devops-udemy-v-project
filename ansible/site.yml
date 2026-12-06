@@ -1,0 +1,10 @@
+---
+# Full stack in dependency order:
+#   database -> cache -> broker -> object storage -> app nodes -> load balancer
+- import_playbook: mysql_setup.yml
+- import_playbook: redis_setup.yml
+- import_playbook: rabbitmq_setup.yml
+- import_playbook: minio_setup.yml
+- import_playbook: nodejs_setup.yml
+- import_playbook: vpro-app-setup.yml
+- import_playbook: nginx_setup.yml

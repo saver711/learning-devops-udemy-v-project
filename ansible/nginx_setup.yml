@@ -1,0 +1,21 @@
+---
+- name: Nginx load balancer in front of the Node.js nodes
+  hosts: websrvgrp
+  become: true
+  tasks:
+    - name: Install nginx
+      apt: {name: nginx, state: present, update_cache: true}
+    - name: Render the vhost
+      template: {src: templates/nginx-vprofile.conf.j2, dest: /etc/nginx/sites-available/vprofile}
+      notify: Reload nginx
+    - name: Disable the default site
+      file: {path: /etc/nginx/sites-enabled/default, state: absent}
+      notify: Reload nginx
+    - name: Enable the vprofile site
+      file: {src: /etc/nginx/sites-available/vprofile, dest: /etc/nginx/sites-enabled/vprofile, state: link}
+      notify: Reload nginx
+    - name: Start and enable nginx
+      systemd: {name: nginx, state: started, enabled: true}
+  handlers:
+    - name: Reload nginx
+      systemd: {name: nginx, state: reloaded}

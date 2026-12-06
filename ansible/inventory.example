@@ -1,0 +1,49 @@
+# Copy to inventory and point the addresses at your lab.
+[websrvgrp]
+web01 ansible_host=192.168.56.11
+
+[appsrvgrp]
+app01 ansible_host=192.168.56.12
+app02 ansible_host=192.168.56.13
+
+[cachesrvgrp]
+mc01 ansible_host=192.168.56.14
+
+[dbsrvgrp]
+db01 ansible_host=192.168.56.15
+
+[rmqsrvgrp]
+rmq01 ansible_host=192.168.56.16
+
+[storagesrvgrp]
+nfs01 ansible_host=192.168.56.17
+
+[all:vars]
+ansible_user=vagrant
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+
+db_host=db01
+db_port=3306
+db_name=accounts
+db_user=admin
+db_password=admin123
+
+redis_host=mc01
+redis_port=6379
+cache_ttl_seconds=900
+
+minio_endpoint=nfs01
+minio_port=9000
+minio_access_key=minioadmin
+minio_secret_key=minioadmin
+minio_bucket=vprofile-uploads
+
+rabbitmq_host=rmq01
+rabbitmq_port=5672
+rabbitmq_user=test
+rabbitmq_password=test
+rabbitmq_exchange=messages
+
+app_port=8080
+node_major=20
+session_secret=change-me-in-production

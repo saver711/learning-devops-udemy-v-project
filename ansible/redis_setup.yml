@@ -1,0 +1,29 @@
+---
+- name: Install Redis (replaces Memcached)
+  hosts: cachesrvgrp
+  become: true
+  tasks:
+    - name: Install redis
+      package: {name: redis, state: present}
+    - name: Listen on the private network
+      lineinfile: {path: /etc/redis/redis.conf, regexp: "^bind ", line: "bind 0.0.0.0"}
+      notify: Restart redis
+    - name: Allow remote clients
+      lineinfile: {path: /etc/redis/redis.conf, regexp: "^protected-mode ", line: "protected-mode no"}
+      notify: Restart redis
+    - name: Evict only keys that have a TTL
+      lineinfile: {path: /etc/redis/redis.conf, regexp: "^maxmemory-policy ", line: "maxmemory-policy volatile-lru"}
+      notify: Restart redis
+    - name: Start and enable redis
+      systemd: {name: redis, state: started, enabled: true}
+    - name: Open the Redis port
+      firewalld: {port: 6379/tcp, permanent: true, state: enabled, immediate: true}
+      ignore_errors: true
+    - name: Verify the server answers
+      command: redis-cli ping
+      register: redis_ping
+      changed_when: false
+      failed_when: redis_ping.stdout != "PONG"
+  handlers:
+    - name: Restart redis
+      systemd: {name: redis, state: restarted}

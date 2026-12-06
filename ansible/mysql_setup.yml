@@ -1,0 +1,38 @@
+---
+- name: Install MySQL and load the accounts database
+  hosts: dbsrvgrp
+  become: true
+  vars:
+    mysql_root_password: admin123
+  tasks:
+    - name: Install mysql-server and the Python client
+      package: {name: ["mysql-server", "python3-PyMySQL"], state: present}
+    - name: Start and enable mysqld
+      systemd: {name: mysqld, state: started, enabled: true}
+    - name: Create the accounts database
+      community.mysql.mysql_db:
+        name: "{{ db_name | default('accounts') }}"
+        state: present
+        login_unix_socket: /var/lib/mysql/mysql.sock
+      register: db_created
+    - name: Create the application user
+      community.mysql.mysql_user:
+        name: "{{ db_user | default('admin') }}"
+        password: "{{ db_password | default('admin123') }}"
+        host: "%"
+        priv: "{{ db_name | default('accounts') }}.*:ALL"
+        state: present
+        login_unix_socket: /var/lib/mysql/mysql.sock
+    - name: Copy the dump
+      copy: {src: ../db/init/01-db_backup.sql, dest: /tmp/db_backup.sql}
+      when: db_created.changed
+    - name: Import the dump
+      community.mysql.mysql_db:
+        name: "{{ db_name | default('accounts') }}"
+        state: import
+        target: /tmp/db_backup.sql
+        login_unix_socket: /var/lib/mysql/mysql.sock
+      when: db_created.changed
+    - name: Open port 3306
+      firewalld: {port: 3306/tcp, permanent: true, state: enabled, immediate: true}
+      ignore_errors: true

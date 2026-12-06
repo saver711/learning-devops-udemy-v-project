@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RabbitMQ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: black;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            color: black;
+        }
+        h3 {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>RabbitMQ Initiated</h1>
+    <h3>Generated <%= stats.connections %> Connections</h3>
+    <h3><%= stats.channels %> Channels, <%= stats.exchanges %> Exchange, and <%= stats.queues %> Queues</h3>
+    <p>Stats source: <%= stats.source %><%= stats.version ? ' (RabbitMQ ' + stats.version + ')' : '' %></p>
+    <form method="post" action="/user/rabbit/publish">
+        <button type="submit">Publish 20 test messages</button>
+    </form>
+</body>
+</html>
