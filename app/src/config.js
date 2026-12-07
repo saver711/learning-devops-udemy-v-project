@@ -32,9 +32,9 @@ const config = {
     connectTimeout: toInt(process.env.DB_CONNECT_TIMEOUT_MS, 10000),
   },
 
-  // Redis - replaces Memcached (mc01:11211 -> mc01:6379)
+  // Redis - replaces Memcached (redis01:11211 -> redis01:6379)
   cache: {
-    host: process.env.REDIS_HOST || 'mc01',
+    host: process.env.REDIS_HOST || 'redis01',
     port: toInt(process.env.REDIS_PORT, 6379),
     password: process.env.REDIS_PASSWORD || undefined,
     db: toInt(process.env.REDIS_DB, 0),

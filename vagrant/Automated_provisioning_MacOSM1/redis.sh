@@ -1,5 +1,5 @@
 #!/bin/bash
-# mc01 - Redis, replacing memcached.sh.
+# redis01 - Redis, replacing memcached.sh.
 # Same role in the diagram (the cache node); Redis also stores sessions.
 set -euo pipefail
 

@@ -7,7 +7,7 @@ app01 ansible_host=192.168.56.12
 app02 ansible_host=192.168.56.13
 
 [cachesrvgrp]
-mc01 ansible_host=192.168.56.14
+redis01 ansible_host=192.168.56.14
 
 [dbsrvgrp]
 db01 ansible_host=192.168.56.15
@@ -28,7 +28,7 @@ db_name=accounts
 db_user=admin
 db_password=admin123
 
-redis_host=mc01
+redis_host=redis01
 redis_port=6379
 cache_ttl_seconds=900
 

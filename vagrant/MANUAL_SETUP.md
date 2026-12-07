@@ -10,7 +10,7 @@ of NFS.
 | web01 | load balancer | nginx |
 | app01, app02 | application | Node.js 20 + the app from this repo (`app/`) |
 | db01 | database | MySQL 8 |
-| mc01 | cache + sessions | Redis 7 |
+| redis01 | cache + sessions | Redis 7 |
 | rmq01 | broker | RabbitMQ 3.13 + management plugin |
 | nfs01 | object storage | MinIO |
 
@@ -27,7 +27,7 @@ sudo mysql -u root -padmin123 accounts < /vagrant/db/init/01-db_backup.sql
 sudo firewall-cmd --add-port=3306/tcp --permanent && sudo firewall-cmd --reload
 ```
 
-## mc01 (Redis)
+## redis01 (Redis)
 
 ```bash
 sudo dnf -y install redis

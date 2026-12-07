@@ -21,7 +21,7 @@ Nginx, RabbitMQ and MySQL are kept as in the diagram.
 Open http://localhost. Health check: /healthz. Login: admin_vp (password from the DB dump; see db/init).
 
 ## Run with Vagrant
-See vagrant/Automated_provisioning_* (7 VMs: db01, mc01=Redis, rmq01, nfs01=MinIO, app01, app02, web01) and vagrant/MANUAL_SETUP.md.
+See vagrant/Automated_provisioning_* (7 VMs: db01, redis01=Redis, rmq01, nfs01=MinIO, app01, app02, web01) and vagrant/MANUAL_SETUP.md.
 
 ## Run with Ansible
     cd ansible && cp inventory.example inventory && ansible-playbook site.yml

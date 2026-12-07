@@ -4,7 +4,7 @@
 #   app01  node.js app              :8080
 #   app02  node.js app              :8080
 #   db01   mysql 8                  :3306
-#   mc01   redis 7  (was memcached) :6379
+#   redis01   redis 7  (was memcached) :6379
 #   rmq01  rabbitmq 3.13            :5672 / :15672
 #   nfs01  minio    (was NFS)       :9000 / :9001
 #   es01   elasticsearch (optional) :9200   -> docker compose --profile search up -d
@@ -27,7 +27,7 @@ x-app-env: &app-env
   DB_NAME: ${DB_NAME:-accounts}
   DB_USER: ${DB_USER:-admin}
   DB_PASSWORD: ${DB_PASSWORD:-admin123}
-  REDIS_HOST: mc01
+  REDIS_HOST: redis01
   REDIS_PORT: "6379"
   REDIS_KEY_PREFIX: ${REDIS_KEY_PREFIX:-vprofile:user:}
   CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-900}
@@ -73,7 +73,7 @@ services:
     depends_on:
       db01:
         condition: service_healthy
-      mc01:
+      redis01:
         condition: service_healthy
       rmq01:
         condition: service_healthy
@@ -93,7 +93,7 @@ services:
     depends_on:
       db01:
         condition: service_healthy
-      mc01:
+      redis01:
         condition: service_healthy
       rmq01:
         condition: service_healthy
@@ -125,10 +125,10 @@ services:
       start_period: 30s
     restart: unless-stopped
 
-  mc01:
+  redis01:
     image: redis:7-alpine
-    container_name: mc01
-    hostname: mc01
+    container_name: redis01
+    hostname: redis01
     command:
       - redis-server
       - --appendonly

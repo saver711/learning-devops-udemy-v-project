@@ -15,7 +15,7 @@ const helpers = require('./helpers');
 
 test('config defaults match the Vagrant/Ansible topology hostnames', () => {
   assert.equal(config.db.host, process.env.DB_HOST || 'db01');
-  assert.equal(config.cache.host, process.env.REDIS_HOST || 'mc01');
+  assert.equal(config.cache.host, process.env.REDIS_HOST || 'redis01');
   assert.equal(config.storage.endPoint, process.env.MINIO_ENDPOINT || 'nfs01');
   assert.equal(config.mq.host, process.env.RABBITMQ_HOST || 'rmq01');
   assert.equal(config.cache.ttlSeconds, Number(process.env.CACHE_TTL_SECONDS || 900));

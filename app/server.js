@@ -4,7 +4,7 @@
  * VProfile web app - Node.js entrypoint.
  *
  *   MySQL (db01)        -> accounts database
- *   Redis (mc01)        -> user cache + session store      (was Memcached)
+ *   Redis (redis01)        -> user cache + session store      (was Memcached)
  *   MinIO (nfs01)       -> uploaded profile images         (was NFS)
  *   RabbitMQ (rmq01)    -> "messages" fanout exchange
  *   Elasticsearch (es01)-> optional user search index
