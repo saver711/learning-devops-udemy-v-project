@@ -4,7 +4,7 @@
 set -euo pipefail
 DATABASE_PASS='admin123'
 
-dnf -y update
+dnf -y update --nobest
 dnf -y install epel-release
 dnf -y install mysql-server
 

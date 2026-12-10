@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>update user</title>
+
+    <link href="/resources/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://bootswatch.com/cosmo/bootstrap.min.css">
+    <style>
+    .container {
+	 margin-top:19px;
+	 border: 2px solid #b38b0d;
+	 margin: 0 auto;
+	width: 60%; 
+	padding: 10px 10px 10px 10px;
+	}
+    </style>
+   </head>
+
+<body>
+<h2 class="form-signin-heading" align="center">Update User Profile</h2>
+<div class="container">
+	<div class="row">
+	<div class="col-md-12 ">
+    <form method="POST" action="/user/<%= encodeURIComponent(user.username) %>" class="form-horizontal">
+        <fieldset>      
+      
+		 <div class="form-group">
+        	<label class="col-md-4 control-label" >Name :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="username" value="<%- esc(user.username) %>" class="form-control" placeholder="Username"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+        <div class="form-group">
+        	<label class="col-md-4 control-label" >Email :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="userEmail" value="<%- esc(user.userEmail) %>" class="form-control" placeholder="userEmail"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+        <div class="form-group">
+        	<label class="col-md-4 control-label" >Date Of Birth :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-birthday-cake"></i>
+			     </div>            	
+	                <input type="text"  name="dateOfBirth" value="<%- esc(user.dateOfBirth) %>" class="form-control" placeholder="eg:01/01/1998"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div> 
+        <div class="form-group">
+        	<label class="col-md-4 control-label" >Father's Name :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-male" style="font-size: 20px;"></i>
+			     </div>            	
+	                <input type="text"  name="fatherName" value="<%- esc(user.fatherName) %>" class="form-control" placeholder="Father's Name"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+         <div class="form-group">
+        	<label class="col-md-4 control-label" >Mother's Name :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-female" style="font-size: 20px;"></i>
+			     </div>            	
+	                <input type="text"  name="motherName" value="<%- esc(user.motherName) %>" class="form-control" placeholder="Mother's Name"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+       <div class="form-group">
+       <label class="col-md-4 control-label" >Gender</label>
+		  <div class="col-md-4"> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="gender"  value="male"  <%= ((user.gender || "") === "male") ? "checked" : "" %>>
+		      Male
+		    </label> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="gender"  value="female"  <%= ((user.gender || "") === "female") ? "checked" : "" %>>
+		      Female
+		    </label> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="gender"  value="other"  <%= ((user.gender || "") === "other") ? "checked" : "" %>>
+		      Other
+		    </label>
+		  </div>
+		</div>
+		<div class="form-group">
+       <label class="col-md-4 control-label" >Marital Status:</label>
+		  <div class="col-md-4"> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="maritalStatus"  value="Married"   <%= ((user.maritalStatus || "") === "Married") ? "checked" : "" %>>
+		      Married
+		    </label> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="maritalStatus"  value="unMarried"  <%= ((user.maritalStatus || "") === "unMarried") ? "checked" : "" %>>
+		       Unmarried
+		    </label>		    
+		  </div>
+		</div>
+       
+         <div class="form-group">
+        	<label class="col-md-4 control-label" >Permanent Address :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="permanentAddress" value="<%- esc(user.permanentAddress) %>" class="form-control" placeholder="Area,Street,Dist "
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+         <div class="form-group">
+        	<label class="col-md-4 control-label" >Temporary Address :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="tempAddress" value="<%- esc(user.tempAddress) %>" class="form-control" placeholder="Area,Street,Dist"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+         <div class="form-group">
+        	<label class="col-md-4 control-label" >Primary Occupation :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="primaryOccupation" value="<%- esc(user.primaryOccupation) %>" class="form-control" placeholder="Primary Occupation"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+         <div class="form-group">
+        	<label class="col-md-4 control-label" >Secondary Occupation :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="secondaryOccupation" value="<%- esc(user.secondaryOccupation) %>" class="form-control" placeholder="Secondary Occupation"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+           <div class="form-group">
+        	<label class="col-md-4 control-label" >Skills :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="skills" value="<%- esc(user.skills) %>" class="form-control" placeholder="Skills"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+           <div class="form-group">
+        	<label class="col-md-4 control-label" >Phone Number :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="phoneNumber" value="<%- esc(user.phoneNumber) %>" class="form-control" placeholder="Phone Number"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+           <div class="form-group">
+        	<label class="col-md-4 control-label" >Secondary PhoneNumber :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="secondaryPhoneNumber" value="<%- esc(user.secondaryPhoneNumber) %>" class="form-control" placeholder="Secondary PhoneNumber"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+           <div class="form-group">
+        	<label class="col-md-4 control-label" >Nationality :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="nationality" value="<%- esc(user.nationality) %>" class="form-control" placeholder="Nationality"
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+       <div class="form-group">
+       <label class="col-md-4 control-label" >Mother Tongue</label>
+		  <div class="col-md-4"> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="language"  value="english"  <%= ((user.language || "") === "english") ? "checked" : "" %>>
+		     English
+		    </label> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="language"  value="spanish"  <%= ((user.language || "") === "spanish") ? "checked" : "" %>>
+		      Spanish
+		    </label> 
+		    <label class="radio-inline" >
+		      <input type="radio" name="language"  value="german"  <%= ((user.language || "") === "german") ? "checked" : "" %>>
+		      German 
+		    </label>
+		     <label class="radio-inline" >
+		      <input type="radio" name="language"  value="hindi"  <%= ((user.language || "") === "hindi") ? "checked" : "" %>>
+		      Hindi
+		    </label>
+		     <label class="radio-inline" >
+		      <input type="radio" name="language"  value="other"  <%= ((user.language || "") === "other") ? "checked" : "" %>>
+		      Other
+		    </label>
+		  </div>
+		</div>
+           <div class="form-group">
+        	<label class="col-md-4 control-label" >Work Experience :</label>
+	            <div class="col-md-4">
+	           	 <div class="input-group">
+	           	 <div class="input-group-addon">
+			        <i class="fa fa-user"></i>
+			     </div>            	
+	                <input type="text"  name="workingExperience" value="<%- esc(user.workingExperience) %>" class="form-control" placeholder="Work Experience "
+	                            autofocus="true">
+	            </div> 
+	           </div>
+       </div>
+       <div class="form-group">
+		  <label class="col-md-4 control-label" ></label>  
+		  <div class="col-md-4">        
+        <button class="btn btn-success" type="submit">Update</button>
+        <a href="/welcome" class="btn btn-danger" > Cancel</a>
+        </div>
+        </div>
+    </fieldset>
+    </form>
+</div>
+</div>
+</div>
+<!-- /container -->
+<script src="/resources/js/bootstrap.min.js"></script>
+</body>
+</html>

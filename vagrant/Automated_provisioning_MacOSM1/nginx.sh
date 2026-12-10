@@ -40,5 +40,5 @@ CONF
 rm -f /etc/nginx/sites-enabled/default
 ln -sf /etc/nginx/sites-available/vprofile /etc/nginx/sites-enabled/vprofile
 nginx -t
-systemctl enable nginx
+systemctl enable --now nginx
 systemctl restart nginx

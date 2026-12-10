@@ -21,7 +21,7 @@ systemctl enable --now redis
 systemctl restart redis
 
 firewall-cmd --add-port=6379/tcp
-firewall-cmd --runtime-to-permanent
+firewall-cmd --reload
 
 redis-cli ping
 redis-cli config get maxmemory-policy
